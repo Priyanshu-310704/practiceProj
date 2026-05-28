@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: noder-deployment
+  labels:
+    app: noderx
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: noderx
+  
+  template:
+    metadata:
+      labels:
+        app: noderx
+    spec:
+      containers:
+      - name: nodermon
+        image: prysh/noder:v1
+        ports:
+          - containerPort: 5000
